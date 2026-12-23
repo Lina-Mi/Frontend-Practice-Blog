@@ -1,15 +1,9 @@
-export function request(url, method, data) {
-	return fetch(url, {
+export function request(path, method, data) {
+	return fetch('/api' + path, {
 		headers: {
-			'Content-Type': 'application/json',
+			'content-type': 'application/json',
 		},
 		method: method || 'GET',
-		body: data ? JSON.stringify(data) : null,
-	}).then((response) => {
-		if (response.ok) {
-			return response.json();
-		} else {
-			return Promise.reject(`Ошибка: ${response.status}`);
-		}
-	});
+		body: data ? JSON.stringify(data) : undefined,
+	}).then((res) => res.json());
 }
